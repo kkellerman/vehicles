@@ -1,6 +1,6 @@
 # Vehicle Builder
 
-A JavaScript console app for exploring a predefined vehicle catalog and practicing object-oriented programming. Choose a vehicle in the terminal to see its specifications, estimated resale value, and a sample review.
+A TypeScript console app for exploring a predefined vehicle catalog and practicing object-oriented programming. Choose a vehicle in the terminal to see its specifications, estimated resale value, and a sample review.
 
 ## What you can do
 
@@ -51,7 +51,7 @@ Fuel economy is an EPA-estimated combined city/highway rating for the stated mod
 
 Max seating is the highest available capacity for the model, which may require a particular trim or optional seats. For example, [Chevrolet's 2026 Tahoe fleet guide](https://www.gmfleet.com/content/dam/gmfleet/na/us/en/index/pdfs/suvs/02-pdfs/2026%20Chevrolet%20Tahoe.pdf) lists up to nine, and [the 2026 Model Y](https://www.engadget.com/transportation/evs/tesla-launches-a-seven-seat-version-of-the-2026-model-y-130039385.html) offers an optional seven-seat configuration.
 
-The short reviews summarize automotive reviewers' opinions. The five-star ratings are subjective project interpretations, not published scores, customer averages, or a verified industry consensus. Opinions can differ, and reviews may discuss a specific trim. Edit the review or rating in `catalog.js`.
+The short reviews summarize automotive reviewers' opinions. The five-star ratings are subjective project interpretations, not published scores, customer averages, or a verified industry consensus. Opinions can differ, and reviews may discuss a specific trim. Edit the review or rating in `catalog.ts`.
 
 Sports car 0–60 mph figures describe specific trims and test conditions: [Mustang GT](https://www.caranddriver.com/reviews/comparison-test/a70577554/2026-dodge-charger-scat-pack-vs-ford-mustang-gt-comparison-test/), [Corvette Stingray](https://www.chevrolet.com/performance/previous-year/corvette/stingray), [MX-5 Miata](https://www.edmunds.com/mazda/mx-5-miata/), [GR86](https://www.edmunds.com/toyota/gr86/), and [911 Carrera](https://www.porsche.com/usa/models/911/carrera-models/911-carrera/). Results vary with equipment and conditions.
 

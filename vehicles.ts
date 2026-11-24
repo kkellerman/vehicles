@@ -1,3 +1,5 @@
+// Export makes this reusable TypeScript description available to other modules.
+// Properties marked with ? may be omitted from the input.
 export interface VehicleData {
   make: string;
   model: string;
@@ -13,47 +15,28 @@ export interface VehicleData {
   manufacturerUrl?: string;
 }
 
-export interface CatalogVehicle extends VehicleData {
-  rating: number;
-  review: string;
-}
-
-export interface SportsCarData extends CatalogVehicle {
-  topSpeed?: string;
-  zeroToSixty?: string;
-}
-
-export interface SUVData extends CatalogVehicle {
-  seatingDetails?: string;
-  cargoCapacity?: string;
-}
-
-export interface CrossoverData extends CatalogVehicle {
-  cargoCapacity?: string;
-}
-
-export interface TruckData extends CatalogVehicle {
-  towingCapacity?: string;
-}
-
-export interface PassengerCarData extends CatalogVehicle {
-  style?: string;
-}
-
-export interface VehicleCatalog {
-  passengerCars: PassengerCarData[];
-  sportsCars: SportsCarData[];
-  suvs: SUVData[];
-  crossovers: CrossoverData[];
-  trucks: TruckData[];
-}
-
 type CategoryDetails = Partial<Record<
   'topSpeed' | 'zeroToSixty' | 'seatingDetails' | 'cargoCapacity' | 'towingCapacity' | 'style',
   string
 >>;
 
+// This exported type combines shared input fields with optional category details.
 export type VehicleInput = VehicleData & CategoryDetails;
+
+// A catalog entry includes vehicle input data plus a review.
+export type CatalogVehicle = VehicleInput & {
+  rating: number;
+  review: string;
+};
+
+// The catalog groups entries by their vehicle category.
+export interface VehicleCatalog {
+  passengerCars: CatalogVehicle[];
+  sportsCars: CatalogVehicle[];
+  suvs: CatalogVehicle[];
+  crossovers: CatalogVehicle[];
+  trucks: CatalogVehicle[];
+}
 
 // The parent class holds properties and behavior shared by every vehicle type.
 class Vehicle {
