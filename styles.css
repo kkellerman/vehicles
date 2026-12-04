@@ -23,6 +23,7 @@ select:disabled { background: #f2f4f0; color: #697970; }
 select:focus-visible, a:focus-visible { outline: 3px solid #bd6e45; outline-offset: 3px; }
 .picker-note { color: #72847a; margin: 44px 0 0; }
 .picker-note span { padding: 0 8px; }
+.category-image { width: 100%; height: auto; transform: scaleX(-1); margin-top: 20px; }
 .details { background: #e8eee5; min-height: 370px; }
 .details .eyebrow { color: #607e6b; }
 .details h2 { font-size: clamp(30px, 4vw, 42px); }

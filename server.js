@@ -8,6 +8,11 @@ const files = {
   '/dist/browser.js': ['dist/browser.js', 'text/javascript; charset=utf-8'],
   '/dist/catalog.js': ['dist/catalog.js', 'text/javascript; charset=utf-8'],
   '/dist/vehicles.js': ['dist/vehicles.js', 'text/javascript; charset=utf-8'],
+  '/images/Sports-car.svg': ['images/Sports-car.svg', 'image/svg+xml'],
+  '/images/SUV-body.svg': ['images/SUV-body.svg', 'image/svg+xml'],
+  '/images/SUV-crossover.svg': ['images/SUV-crossover.svg', 'image/svg+xml'],
+  '/images/Truck-blue.svg': ['images/Truck-blue.svg', 'image/svg+xml'],
+  '/images/Sedan-blue.svg': ['images/Sedan-blue.svg', 'image/svg+xml'],
 };
 
 createServer(async (request, response) => {

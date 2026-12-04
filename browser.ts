@@ -3,18 +3,25 @@ import { SportsCar, SUV, Crossover, Truck, PassengerCar } from './vehicles.js';
 import type { CatalogVehicle, VehicleInput } from './vehicles.js';
 
 type VehicleConstructor = new (data: VehicleInput) => VehicleInput & { tires: string };
-type Category = { label: string; models: CatalogVehicle[]; VehicleClass: VehicleConstructor; fields: [string, keyof VehicleInput][] };
+type Category = {
+  label: string;
+  models: CatalogVehicle[];
+  VehicleClass: VehicleConstructor;
+  fields: [string, keyof VehicleInput][];
+  image: string;
+};
 
 const categories: Record<string, Category> = {
-  sportsCars: { label: 'Sports cars', models: catalog.sportsCars, VehicleClass: SportsCar, fields: [['Top speed', 'topSpeed'], ['0-60 mph', 'zeroToSixty']] },
-  suvs: { label: 'SUVs', models: catalog.suvs, VehicleClass: SUV, fields: [['Seating options', 'seatingDetails'], ['Cargo capacity', 'cargoCapacity']] },
-  crossovers: { label: 'Crossovers', models: catalog.crossovers, VehicleClass: Crossover, fields: [['Cargo capacity', 'cargoCapacity']] },
-  trucks: { label: 'Trucks', models: catalog.trucks, VehicleClass: Truck, fields: [['Towing capacity', 'towingCapacity']] },
-  passengerCars: { label: 'Passenger cars', models: catalog.passengerCars, VehicleClass: PassengerCar, fields: [['Style', 'style']] },
+  sportsCars: { label: 'Sports cars', models: catalog.sportsCars, VehicleClass: SportsCar, fields: [['Top speed', 'topSpeed'], ['0-60 mph', 'zeroToSixty']], image: 'Sports-car.svg' },
+  suvs: { label: 'SUVs', models: catalog.suvs, VehicleClass: SUV, fields: [['Seating options', 'seatingDetails'], ['Cargo capacity', 'cargoCapacity']], image: 'SUV-body.svg' },
+  crossovers: { label: 'Crossovers', models: catalog.crossovers, VehicleClass: Crossover, fields: [['Cargo capacity', 'cargoCapacity']], image: 'SUV-crossover.svg' },
+  trucks: { label: 'Trucks', models: catalog.trucks, VehicleClass: Truck, fields: [['Towing capacity', 'towingCapacity']], image: 'Truck-blue.svg' },
+  passengerCars: { label: 'Passenger cars', models: catalog.passengerCars, VehicleClass: PassengerCar, fields: [['Style', 'style']], image: 'Sedan-blue.svg' },
 };
 
 const categorySelect = document.querySelector<HTMLSelectElement>('#category')!;
 const modelSelect = document.querySelector<HTMLSelectElement>('#model')!;
+const categoryImage = document.querySelector<HTMLImageElement>('#category-image')!;
 const details = document.querySelector<HTMLElement>('#vehicle-details')!;
 
 for (const [key, category] of Object.entries(categories)) {
@@ -33,6 +40,12 @@ function showPlaceholder(message: string): void {
 
 categorySelect.addEventListener('change', () => {
   const category = categories[categorySelect.value];
+  categoryImage.hidden = !category;
+  if (category) {
+    categoryImage.src = `./images/${category.image}`;
+  } else {
+    categoryImage.removeAttribute('src');
+  }
   modelSelect.replaceChildren(new Option(category ? 'Select a model' : 'Select a category first', ''));
   modelSelect.disabled = !category;
   if (category) category.models.forEach((model, index) => modelSelect.add(new Option(`${model.make} ${model.model}`, String(index))));
