@@ -1,6 +1,6 @@
 # Vehicle Builder
 
-A TypeScript console app for exploring a predefined vehicle catalog and practicing object-oriented programming. Choose a vehicle in the terminal to see its specifications, estimated resale value, and a sample review.
+A TypeScript app for exploring a predefined vehicle catalog and practicing object-oriented programming. Choose a vehicle in the browser or terminal to see its specifications, estimated resale value, and a sample review.
 
 ## What you can do
 
@@ -13,7 +13,18 @@ A TypeScript console app for exploring a predefined vehicle catalog and practici
 
 The app displays catalog choices; it does not currently let you customize or save vehicles. Reviews summarize published automotive reviews, and the star ratings are project interpretations.
 
-## Run the app
+## Run the browser app
+
+Install Node.js, open PowerShell in this folder, and run:
+
+```powershell
+npm install
+npm run browser
+```
+
+Open `http://localhost:4000` and select a category and model. The page works with a mouse or keyboard. Press Ctrl+C in the terminal to stop the local server. The browser app displays one vehicle at a time; comparison is available in the console app.
+
+## Run the console app
 
 Install Node.js, open PowerShell, and run:
 
@@ -31,7 +42,7 @@ Run the automated checks with `npm test`. This builds the app and runs the tests
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md) for the current console milestone and planned work toward TypeScript, a browser interface, React, Tailwind CSS, and a fuller Next.js app with role-based catalog management.
+See [ROADMAP.md](ROADMAP.md) for completed milestones and planned work toward React, Tailwind CSS, and a fuller Next.js app with role-based catalog management.
 
 ## About the vehicle data
 
@@ -70,6 +81,8 @@ Additional sources: [Rivian R1S](https://www.edmunds.com/rivian/r1s/2026/suv/fea
 ## Explore the code
 
 `vehicles.ts` defines the shared vehicle data types, the `Vehicle` class, and five vehicle types that extend it. Each type adds an attribute and uses `describe()` to display its details. `catalog.ts` holds the predefined choices and checks their category-specific data types. `console-menu.ts` handles prompts, navigation, and creating the selected vehicle, while `index.ts` starts the console app. TypeScript compiles these modules to `dist/` before the app runs.
+
+`index.html` and `styles.css` define the browser page. `browser.ts` responds to selections, creates a vehicle using the existing classes, and displays its properties. `server.js` serves the page and compiled browser modules locally.
 
 Vehicle constructors accept a single object with named properties. Category-specific data uses descriptive names such as `topSpeed`, `seatingDetails`, `cargoCapacity`, `towingCapacity`, and `style`. The console groups base-model pricing separately from example specifications because the listed details can refer to different trims or options; it does not yet model complete selectable configurations.
 

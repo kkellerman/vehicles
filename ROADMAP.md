@@ -36,13 +36,15 @@ This roadmap breaks the project into learning milestones. Future milestones are 
 
 **Done when:** The app builds, the console flow still works, and the tests pass. (Verified with `npm test`.)
 
-## 4. Browser interface with HTML and CSS: planned
+## 4. Browser interface with HTML and CSS: complete
 
 **Goal:** Browse the catalog on a web page using plain HTML, CSS, and TypeScript.
 
 - Select a category and model and display its details in the browser.
 - Create a readable layout for desktop and mobile screens.
 - Reuse the catalog and vehicle logic where practical, keeping terminal and browser display code separate.
+
+Run it with `npm run browser` and open `http://localhost:4000`.
 
 **Learning focus:** HTML forms, CSS, DOM events, ES modules, and accessible labels and keyboard controls.
 

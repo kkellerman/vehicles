@@ -13,6 +13,7 @@
   },
   "include": [
     "catalog.ts",
+    "browser.ts",
     "vehicles.ts",
     "console-menu.ts",
     "index.ts"

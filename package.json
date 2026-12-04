@@ -4,6 +4,7 @@
   "scripts": {
     "build": "tsc",
     "start": "npm run build && node dist/index.js",
+    "browser": "npm run build && node server.js",
     "test": "npm run build && node --test"
   },
   "devDependencies": {

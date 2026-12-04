@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Vehicle Builder</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="./dist/browser.js"></script>
+</head>
+<body>
+  <header class="site-header"><div class="wrap"><span class="brand">VEHICLE BUILDER</span><span class="header-note">THE CATALOG</span></div></header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">FIND YOUR NEXT FAVORITE</p>
+      <h1 id="page-title">A closer look at<br><em>what moves you.</em></h1>
+      <p>Explore the details and get to know the vehicles in our catalog.</p>
+    </section>
+    <div class="layout">
+      <section class="picker" aria-labelledby="picker-title">
+        <p class="eyebrow">01 / EXPLORE</p>
+        <h2 id="picker-title">Choose a vehicle</h2>
+        <p>Start with a category, then pick a model to see the details.</p>
+        <label for="category">Vehicle category</label>
+        <select id="category"><option value="">Select a category</option></select>
+        <label for="model">Model</label>
+        <select id="model" disabled><option value="">Select a category first</option></select>
+        <p class="picker-note">27 MODELS <span aria-hidden="true">/</span> 5 CATEGORIES</p>
+      </section>
+      <section class="details" aria-labelledby="details-title" aria-live="polite" aria-atomic="true">
+        <p class="eyebrow">02 / THE DETAILS</p>
+        <div id="vehicle-details"><h2 id="details-title">Your next discovery<br>starts here.</h2><p>Choose a vehicle to see its specifications and review.</p></div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">VEHICLE BUILDER <span>Catalog details may vary by trim and options.</span></footer>
+</body>
+</html>
